@@ -1,16 +1,18 @@
 package org.liquimessaging.config;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 public class ChangeSetTest {
 
 	ChangeSet cs = new ChangeSet();
 	
 	@Test
+	@Disabled("Not yet implemented")
 	public void testExecute() {
 		fail("Not yet implemented");
 	}

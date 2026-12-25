@@ -1,9 +1,8 @@
 package org.liquimessaging.xml;
 
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -15,8 +14,7 @@ import java.util.List;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.liquimessaging.base.jms.QueueDestination;
 import org.liquimessaging.config.ChangeException;
 import org.liquimessaging.config.ChangeSet;
@@ -32,11 +30,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.oxm.Marshaller;
 import org.springframework.oxm.Unmarshaller;
 import org.springframework.oxm.XmlMappingException;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
-@RunWith(SpringJUnit4ClassRunner.class)
-@ContextConfiguration(classes = {Config.class})
+@SpringJUnitConfig(Config.class)
 public class TestXMLMarshalling {
 
     @Autowired
@@ -54,7 +50,7 @@ public class TestXMLMarshalling {
      */ 
     @Test
     public void testMarshaller() {
-        assertNotNull("Marshaller is null.", marshaller);
+        assertNotNull(marshaller, "Marshaller is null.");
         LiquiMessaging lm = new LiquiMessaging();
         
         Import testImport = new Import();
@@ -103,7 +99,7 @@ public class TestXMLMarshalling {
 
     @Test
     public void testUnmarshaller() {
-    	 assertNotNull("Unmarshaller is null.", unmarshaller);
+    	 assertNotNull(unmarshaller, "Unmarshaller is null.");
     	 ByteArrayInputStream in = new ByteArrayInputStream(marshalledOutput.getBytes());
          
          Object value;
@@ -112,8 +108,8 @@ public class TestXMLMarshalling {
 	         
 			 
 			 
-	         assertNotNull("Unmarshalled instance is null.", value);
-	         assertTrue("Not an instance of LiquiMessaging.", (value instanceof LiquiMessaging));
+	         assertNotNull(value, "Unmarshalled instance is null.");
+	         assertTrue((value instanceof LiquiMessaging), "Not an instance of LiquiMessaging.");
 	         
 	         csp.process((LiquiMessaging) value);
 		} catch (XmlMappingException e) {

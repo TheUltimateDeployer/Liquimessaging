@@ -1,6 +1,6 @@
 package org.liquimessaging.base.jms;
 
-import javax.jms.Queue;
+import jakarta.jms.Queue;
 
 import org.liquimessaging.config.GenericQueueConfig;
 import org.springframework.beans.factory.annotation.Autowired;

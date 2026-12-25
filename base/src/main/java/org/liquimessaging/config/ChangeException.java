@@ -1,6 +1,6 @@
 package org.liquimessaging.config;
 
-import javax.jms.JMSException;
+import jakarta.jms.JMSException;
 
 public class ChangeException extends Exception {
 

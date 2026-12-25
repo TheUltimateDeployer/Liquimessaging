@@ -1,0 +1,28 @@
+[versions]
+java = "25"
+spring = "7.1.1"
+junit = "6.1.3"
+activemq = "6.4.1"
+jakartaJms = "3.1.0"
+jakartaXmlBind = "4.0.6"
+jaxbRuntime = "4.0.8"
+commonsLang = "3.20.0"
+slf4j = "2.0.20"
+
+[libraries]
+spring-bom = { module = "org.springframework:spring-framework-bom", version.ref = "spring" }
+spring-context = { module = "org.springframework:spring-context" }
+spring-jms = { module = "org.springframework:spring-jms" }
+spring-oxm = { module = "org.springframework:spring-oxm" }
+spring-test = { module = "org.springframework:spring-test" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+activemq-broker = { module = "org.apache.activemq:activemq-broker", version.ref = "activemq" }
+activemq-client = { module = "org.apache.activemq:activemq-client", version.ref = "activemq" }
+activemq-kahadb = { module = "org.apache.activemq:activemq-kahadb-store", version.ref = "activemq" }
+jakarta-jms = { module = "jakarta.jms:jakarta.jms-api", version.ref = "jakartaJms" }
+jakarta-xml-bind = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version.ref = "jakartaXmlBind" }
+jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxbRuntime" }
+commons-lang = { module = "org.apache.commons:commons-lang3", version.ref = "commonsLang" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }

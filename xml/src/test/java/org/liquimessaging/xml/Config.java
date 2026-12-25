@@ -1,9 +1,9 @@
 package org.liquimessaging.xml;
 
-import javax.jms.ConnectionFactory;
+import jakarta.jms.ConnectionFactory;
 
 import org.apache.activemq.broker.BrokerService;
-import org.apache.activemq.spring.ActiveMQConnectionFactoryFactoryBean;
+import org.apache.activemq.ActiveMQConnectionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +18,7 @@ public class Config {
         BrokerService brokerService = new BrokerService();
         try {
 			brokerService.addConnector("tcp://localhost:61616");
-	        brokerService.setDataDirectory("C:/temp/data");
+	        brokerService.setDataDirectory("build/activemq-data");
 	        brokerService.setEnableStatistics(true);
 	        brokerService.setPersistent(true);
 	        brokerService.start();
@@ -37,9 +37,7 @@ public class Config {
 	
 	@Bean
 	public ConnectionFactory getAmqFactory() throws Exception {
-		ActiveMQConnectionFactoryFactoryBean factory = new ActiveMQConnectionFactoryFactoryBean();
-		factory.setTcpHostAndPort("tcp://localhost:61616");
-		return (ConnectionFactory) factory.getObject();
+		return new ActiveMQConnectionFactory("tcp://localhost:61616");
 	}
 	
 	@Bean

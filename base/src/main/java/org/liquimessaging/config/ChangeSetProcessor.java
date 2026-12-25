@@ -17,9 +17,13 @@ public class ChangeSetProcessor {
 
 
 	
-	private void resolveImports(LiquiMessaging lm) {
-		// TODO Auto-generated method stub
-		
+	private List<ChangeSet> resolveImports(LiquiMessaging lm) {
+		// TODO resolve lm.getImports(); only the inline change sets are returned so far
+		return lm.getChangeSets() == null ? List.of() : lm.getChangeSets();
+	}
+
+	private void detectNonExecutedChangesSets(List<ChangeSet> changeSets) {
+		// TODO not implemented yet
 	}
 
 
